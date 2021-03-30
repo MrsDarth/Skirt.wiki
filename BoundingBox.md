@@ -75,4 +75,4 @@ You could also make a function to visualise bounding boxes to use for testing.
 
 
 ## More
-There are a few more things that this addon has to offer with bounding boxes which you can find [here](docs link)
+There are a few more things that this addon has to offer with bounding boxes which you can find [here](https://skripthub.net/docs/?addon=Skirt)
