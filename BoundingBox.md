@@ -24,13 +24,12 @@ The first creates a bounding box between on 2 provided points as vectors. Which 
 Lastly, you can create a bounding box from a centre position with xyz dimensions.
 eg. `bounding box with centre vector(0,0,0) with dimensions 1, 2, 3` will return a bounding box between `vector 1, 2, 3` and `vector -1, -2, -3`
 
-## Bounding Box Points
-You can get the points of bounding boxes using the expression:
+## Bounding Box Blocks
+You can get the blocks within bounding boxes using the expression:
 ```yml
-cent(er|re) [vector] of %boundingboxes%
-(upper|lower) corner of %boundingboxes%
+blocks within [[bounding] box] %boundingboxes%[ in %world%]
 ```
-A useful example of this expression would be combining it with the [Vectors As Locations](#Vectors-As-Locations) expression to get [blocks within](https://skriptlang.github.io/Skript/expressions.html#ExprBlocks) the 2 locations
+A useful example of this expression would be combining it with an entity's bounding box to get the blocks the entity is touching.
 
 ## Conditions
 Here are some conditions you can use with bounding boxes:
