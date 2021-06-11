@@ -113,7 +113,29 @@ we then edit the map and store the canvas so we can draw on it
 lastly we set all pixels on the canvas to red. Here is the result:    
 <br><img src="https://imgur.com/Oia2YHc.png" width="200" height="200">
 
+### Noise example
+Using the perlin noise from the addon [SKNoise](https://github.com/ReportCardsMC/SKNoise), you can draw some pretty cool stuff on maps  
+Here we will make a command similar to the example above
+```
+command noisemap:
+  trigger:
+    set {_map} to map of player's tool
+    {_map} is set 
+    edit {_map} and store canvas in {_canvas}
 
+    add 1 to perlin seed
+    loop 128 times:
+      loop 128 times:
+        set {_x} to loop-value-1
+        set {_y} to loop-value-2
+        set {_value} to perlin noise at {_x}/100, {_y}/100
+        set {_} to round (({_value} + 1) * 127.5)
+        set pixel at {_x}, {_y} on {_canvas} to rgb({_},{_},{_})
+```
+This may look confusing but what we are doing here is getting the noise value and changing the range from -1 ~ 1 to 0 ~ 255
+And then using that value to determine the lightness of the rgb color. And then drawing the pixel on the map  
+Result will look something like this:
+<br><br><img src="https://imgur.com/7Fly5CF.png" width="300" height="300">
 
 
 
