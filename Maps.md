@@ -2,7 +2,7 @@
 <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/9/91/Map_Zoom_0.png/revision/latest?cb=20200311153330" width="200" height="200"><br>
 this is a map in case you don't know
 
-## Map View
+# Map View
 A map view `%map%` represents a map. It contains an id, x coord, z coord, world, renderers, and a few other settings
 
 ### Id
@@ -34,18 +34,86 @@ Can be get and set
 
 ### Lock state
 When true, the map will not continue to explore the world  
-<img src="https://imgur.com/OWRpexW.png" width="200" height="200">  
+<br><img src="https://imgur.com/OWRpexW.png" width="200" height="200">  
 
 ### Position tracking state
 When true, the cursor will follow the player's position on the map  
-<img src="https://imgur.com/euLYT7O.png" width="200" height="200">  
+<br><img src="https://imgur.com/euLYT7O.png" width="200" height="200">  
 
 ### Unlimited tracking state
 When true, it will continue to show a smaller position cursor when the cursor is outside of the map's range  
-![](https://imgur.com/yHdfJOy.png) 
+<br>![](https://imgur.com/yHdfJOy.png) 
 
 You can get and change the states using
 ```yml
 [the] [map] (lock[ed]|position tracking|unlimited tracking) [stat(e|us)]  of %maps% 
 %maps%'[s] [map] (lock[ed]|position tracking|unlimited tracking) [stat(e|us)]  
 ```
+
+## Getting a map
+Expressions for getting a map:
+```yml
+[the] [event-]map 
+map from id %number% 
+[create] [new] map from [world] %world% 
+```
+first is the map in a map initialise event, second gets a map from the specified id, and last creates a new map in a world
+### map of item
+You can get the map of an item using
+```yml
+[the] map of %itemtypes% 
+%itemtypes%'[s] map 
+```
+You can also set the map of an item to a mapview or number which is a shorter way of setting it to a map from id  
+Get a filled map item with map defined using 
+```yml
+[[filled] map] item[s] (of|from|with) %maps%
+```
+
+# Map Canvas
+A map canvas is a layer on the map that can be drawn on
+To get ourselves a map canvas to start customising our map, we first use 
+```yml
+[(partially)] (manage|edit) [map] %map% [and store (canvas|it|)] in %objects%
+```
+What this does is remove the renderers of the map and add our own layer  
+The `%objects%` represents the variable the canvas will be stored in  
+Specifying `partially` will prevent deleting the previous layers. You can use this to create multiple layers of canvas  
+Note that this is a delayed effect, meaning it will wait until the specified map begins to render before any code after gets executed
+
+Here are the effects for drawing on map:
+```yml
+draw image %image% at [(][x[ ]]%number%,[ ][y[ ]]%number%[)] [on %mapcanv%] 
+draw text %string% at [(][x[ ]]%number%,[ ][y[ ]]%number%[)] [on %mapcanv%] 
+```
+will go into more detail on `draw image` in [Images](#Images)  
+
+Pixels expression:
+```yml
+pixel at [(][x[ ]]%number%,[ ][y[ ]]%number%[)] [(of|on) %mapcanv%] 
+pixels (between|within) [(][x[ ]]%number%,[ ][y[ ]]%number%[)] and [(][x[ ]]%number%,[ ][y[ ]]%number%[)] [(of|on) %mapcanv%] 
+all pixels [(of|on) %mapcanv%] 
+```
+Map pixels can be set to a color, or a number if you know what the map color numbers are  
+Maps have 128x128 pixels. ranging from 1 to 128. 1 being top/left and 128 being bottom/right
+
+Let's begin editing our map.
+```
+command red:
+  trigger:
+    set {_map} to map of player's tool
+    {_map} is set 
+    edit {_map} and store canvas in {_canvas}
+    set all pixels on {_canvas} to red
+```
+So here we have created a command to color the map the player is holding red  
+firstly we grab the map from the item the player is holding  
+next checking if it is set as the player may not even be holding a map and if it isn't set there's no point continuing  
+we then edit the map and store the canvas so we can draw on it  
+lastly we set all pixels on the canvas to red. Here is the result:    
+<br><img src="https://imgur.com/Oia2YHc.png" width="200" height="200">
+
+
+
+
+
