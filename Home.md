@@ -1,5 +1,10 @@
 Skirt in your face.
 
-## Addon features:
+# Addon features:
+## Bounding Box
 * [BoundingBox](https://github.com/MrsDarth/Skirt/wiki/BoundingBox)
-* [Maps](https://https://github.com/MrsDarth/Skirt/wiki/Maps)
+## Maps
+* [MapView](https://https://github.com/MrsDarth/Skirt/wiki/Maps#MapView)
+* [Canvas](https://https://github.com/MrsDarth/Skirt/wiki/Maps#Canvas)
+* [Cursors](https://https://github.com/MrsDarth/Skirt/wiki/Maps#Map-Cursors)
+* [Images](https://https://github.com/MrsDarth/Skirt/wiki/Maps#Images)
