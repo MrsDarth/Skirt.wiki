@@ -137,5 +137,63 @@ And then using that value to determine the lightness of the rgb color. And then 
 Result will look something like this:
 <br><br><img src="https://imgur.com/7Fly5CF.png" width="300" height="300">
 
+# Map Cursors
+An example of a map cursor is the white pointer that indicates where the player is on a map  
+A cursor has a type, visibility state, x, y, rotation and name
+### Type
+this represents the type of cursor `%mapcursortype%`  
+Values:
+```
+white pointer, green pointer, red pointer, blue pointer, white cross, red marker,
+white circle, small white circle, mansion, temple, banner white, banner orange, banner magenta,
+banner light blue, banner yellow, banner lime, banner pink, banner gray, banner light gray, banner cyan, 
+banner purple, banner blue, banner brown, banner green, banner red, banner black, red x
+```
+<img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/f/f9/201803061454_map_icons.png/" width="200" height="200"><br>
 
+### Visibility
+Needless to say, indicates whether the cursor is visible
 
+### Coordinates
+x and y position of the cursor on the canvas. 0, 0 being the center
+
+### Rotation
+The direction the cursor is facing. ranging from 0 to 15  
+You can alternatively just set the direction to a direction eg. `north` and it will auto convert for you
+
+### Name
+The caption that appears under the cursor  
+  
+![](https://imgur.com/lhQTAIG.png)
+
+## Constructing a cursor
+The syntax to get a new cursor:
+```yml
+[new] [(visible|invisible)] %mapcursortype% map cursor [at [(][x[ ]]%number%,[ ][y[ ]]%number%[)]] [(facing|with rotation) %direction/number%] [(named|with (name|caption)) %string%]
+```
+You can get or edit its properties with:
+```yml
+[the] cursor (type|visibility|x|y|direction|rotation|(name|caption)) of %mapcursors% 
+%mapcursors%'[s] cursor (type|visibility|x|y|direction|rotation|(name|caption)) 
+```
+Get or change the cursors in a map canvas with:
+```yml
+[all][[of] the] map cursors [(of|on) %mapcanv%]
+```
+Let us now try to add a spinning cursor to our map
+```
+command spin:
+  trigger:
+    set {_map} to map of player's tool
+    {_map} is set 
+    edit {_map} and store canvas in {_canvas}
+    set {_cursor} to new white pointer map cursor
+    add {_cursor} to map cursors of {_canvas}
+    loop 100 times:
+      add 1 to cursor rotation of {_cursor}
+      wait for {_canvas} to render
+```
+The `wait for {_canvas} to render` part is necessary to make sure every rotation is seen  
+As compared to doing `wait a tick` if you edit a canvas multiple times before a render takes place only the last change will be visible
+
+# Images
